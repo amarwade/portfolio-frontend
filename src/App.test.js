@@ -3,6 +3,8 @@ import userEvent from "@testing-library/user-event";
 import App from "./App";
 import ContactSection from "./components/ContactSection";
 import ProjectsSection from "./components/ProjectsSection";
+import SkillsSection from "./components/SkillsSection";
+import { skillsByCategory } from "./data/portfolioData";
 import { getProjects } from "./services/projectService";
 import { sendContactMessage } from "./services/contactService";
 
@@ -40,6 +42,52 @@ test("renders portfolio sections", async () => {
     "href",
     "https://www.linkedin.com/in/amar-wade-dev"
   );
+});
+
+test("renders the added skills and matching calculated category counts", () => {
+  render(<SkillsSection categories={skillsByCategory} />);
+
+  const additionsByCategory = {
+    Backend: { count: 10, skills: ["Node.js", "Express"] },
+    Frontend: { count: 8, skills: ["JavaFX"] },
+    "Bases de données": { count: 9, skills: ["SQLite", "MongoDB"] },
+    Sécurité: {
+      count: 6,
+      skills: [
+        "bcrypt",
+        "Sessions sécurisées (cookies httpOnly / sameSite)",
+        "Rate limiting",
+      ],
+    },
+    "Systèmes & réseaux": {
+      count: 6,
+      skills: ["Modbus TCP", "TCP/IP"],
+    },
+    "Outils & méthodes": {
+      count: 10,
+      skills: ["TeamGantt", "Documentation technique"],
+    },
+    "Systèmes embarqués": { count: 2, skills: ["C (Arduino)", "VHDL"] },
+    "Calcul, signal et IA": {
+      count: 2,
+      skills: ["MATLAB", "Machine Learning (en cours)"],
+    },
+  };
+
+  Object.entries(additionsByCategory).forEach(([category, { count, skills }]) => {
+    const categoryData = skillsByCategory.find((item) => item.title === category);
+    expect(categoryData.items).toHaveLength(count);
+    skills.forEach((skill) => {
+      expect(screen.getByText(skill)).toBeInTheDocument();
+    });
+  });
+
+  const renderedCounts = skillsByCategory.map(({ items }) => String(items.length));
+  [...new Set(renderedCounts)].forEach((count) => {
+    expect(screen.getAllByText(count)).toHaveLength(
+      renderedCounts.filter((renderedCount) => renderedCount === count).length
+    );
+  });
 });
 
 test("validates and submits the contact form", async () => {

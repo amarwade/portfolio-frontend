@@ -4,7 +4,8 @@ import {
   IconRocket,
   IconLightbulb,
   IconLaptop,
-  IconTool
+  IconTool,
+  IconAtom,
 } from './Icons';
 import SectionHeading from "./SectionHeading";
 
@@ -19,6 +20,8 @@ const categoryIcons = {
   architecture: IconLightbulb,
   tools: IconTool,
   systems: IconLaptop,
+  "embedded-systems": IconTool,
+  "computing-signal-ai": IconAtom,
 };
 
 const categoryColors = {

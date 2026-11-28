@@ -117,6 +117,8 @@ export const skillsByCategory = [
       "API REST",
       "OpenAPI / Swagger",
       "Python",
+      "Node.js",
+      "Express",
     ],
   },
   {
@@ -130,6 +132,7 @@ export const skillsByCategory = [
       "Vaadin Flow",
       "Tailwind CSS",
       "Angular (bases)",
+      "JavaFX",
     ],
   },
   {
@@ -143,12 +146,21 @@ export const skillsByCategory = [
       "Redis (cache)",
       "Modélisation relationnelle",
       "Indexation",
+      "SQLite",
+      "MongoDB",
     ],
   },
   {
     id: "security",
     title: "Sécurité",
-    items: ["OAuth2 / Keycloak", "JWT", "OWASP Top 10"],
+    items: [
+      "OAuth2 / Keycloak",
+      "JWT",
+      "OWASP Top 10",
+      "bcrypt",
+      "Sessions sécurisées (cookies httpOnly / sameSite)",
+      "Rate limiting",
+    ],
   },
   {
     id: "devops",
@@ -193,11 +205,23 @@ export const skillsByCategory = [
       "VS Code",
       "Jira",
       "Agile / Scrum",
+      "TeamGantt",
+      "Documentation technique",
     ],
   },
   {
     id: "systems",
     title: "Systèmes & réseaux",
-    items: ["Linux (Ubuntu)", "Bash", "SSH", "Nginx"],
+    items: ["Linux (Ubuntu)", "Bash", "SSH", "Nginx", "Modbus TCP", "TCP/IP"],
+  },
+  {
+    id: "embedded-systems",
+    title: "Systèmes embarqués",
+    items: ["C (Arduino)", "VHDL"],
+  },
+  {
+    id: "computing-signal-ai",
+    title: "Calcul, signal et IA",
+    items: ["MATLAB", "Machine Learning (en cours)"],
   },
 ];
