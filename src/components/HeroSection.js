@@ -1,5 +1,6 @@
-import { useState, useMemo, useEffect } from "react";
-import { IconLaptop, IconAtom, IconTool } from './Icons';
+import { useState } from "react";
+import { IconAtom, IconLaptop, IconTool } from "./Icons";
+import HeroScene from "./HeroScene";
 
 function initialsFromName(name) {
   if (!name || typeof name !== "string") return "?";
@@ -11,136 +12,104 @@ function initialsFromName(name) {
 
 function HeroSection({ profile }) {
   const [photoFailed, setPhotoFailed] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-
   const showPhoto = Boolean(profile.heroImage) && !photoFailed;
-  const initials = useMemo(() => initialsFromName(profile.name), [profile.name]);
+  const initials = initialsFromName(profile.name);
   const nameParts = profile.name.trim().split(/\s+/);
-  const particles = useMemo(
-    () =>
-      Array.from({ length: 20 }, (_, index) => ({
-        id: index,
-        left: `${Math.random() * 100}%`,
-        top: `${Math.random() * 100}%`,
-        delay: `${Math.random() * 5}s`,
-        duration: `${15 + Math.random() * 10}s`,
-      })),
-    []
-  );
 
-  useEffect(() => {
-    const timer = setTimeout(() => setIsLoaded(true), 100);
-    return () => clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
-    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
-      return undefined;
-    }
-
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mediaQuery.matches) {
-      return undefined;
-    }
-
-    const handleMouseMove = (e) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
-  const handleSmoothScroll = (e, targetId) => {
-    e.preventDefault();
-    const element = document.getElementById(targetId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+  const handleSmoothScroll = (event, targetId) => {
+    event.preventDefault();
+    document.getElementById(targetId)?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
   };
 
   return (
-    <section id="about" className="section hero enhanced" aria-labelledby="hero-heading">
-      <div className="hero__background">
-        <div className="hero__particles" aria-hidden="true">
-          {particles.map((particle) => (
-            <div
-              key={particle.id}
-              className="particle"
-              style={{
-                left: particle.left,
-                top: particle.top,
-                animationDelay: particle.delay,
-                animationDuration: particle.duration,
-              }}
-            />
-          ))}
-        </div>
-        <div 
-          className="hero__gradient-orb"
-          style={{
-            transform: `translate(${mousePosition.x * 0.02}px, ${mousePosition.y * 0.02}px)`
-          }}
-        />
-      </div>
-      
+    <section
+      id="about"
+      className="section hero enhanced"
+      aria-labelledby="hero-heading"
+    >
       <div className="hero__grid">
-        <div className={`hero__content ${isLoaded ? 'loaded' : ''}`}>
+        <div className="hero__content">
           <div className="hero__badge">
-            <span className="badge-pulse"></span>
+            <span className="badge-pulse" aria-hidden="true" />
             {profile.eyebrow ?? "Portfolio"}
           </div>
 
+          <p className="hero__overline">Portfolio · Développement logiciel</p>
           <h1 className="hero__subtitle" id="hero-heading">
             {nameParts.length > 1 ? (
               <>
                 {nameParts[0]} <span>{nameParts.slice(1).join(" ")}</span>
               </>
-            ) : profile.name}
+            ) : (
+              profile.name
+            )}
           </h1>
 
           {profile.heroTagline ? (
             <p className="hero-tagline">{profile.heroTagline}</p>
           ) : null}
-          
+
           <p className="hero__description">{profile.pitch}</p>
-          
+
           <div className="hero__actions">
-            <button 
+            <button
               className="button primary enhanced"
-              onClick={(e) => handleSmoothScroll(e, 'projects')}
+              type="button"
+              onClick={(event) => handleSmoothScroll(event, "projects")}
             >
               <span className="button-content">
-                <span className="button-text">Voir mes projets</span>
-                <svg className="button-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                <span className="button-text">Découvrir mes projets</span>
+                <svg
+                  className="button-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17L17 7M17 7H7M17 7V17" />
                 </svg>
               </span>
-              <div className="button-ripple"></div>
             </button>
+            <a className="button secondary enhanced" href="#contact">
+              Me contacter
+            </a>
           </div>
 
+          <div className="hero__meta">
+            <span className="hero__meta-dot" aria-hidden="true" />
+            <span>{profile.location}</span>
+            <span className="hero__meta-divider" aria-hidden="true" />
+            <span>Disponible pour un stage en 2027</span>
+          </div>
         </div>
 
-        <div className={`hero__visual ${isLoaded ? 'loaded' : ''}`}>
-          <div className="hero__visual-effects">
+        <div className="hero__visual">
+          <div className="hero__visual-orbit" aria-hidden="true" />
+          <HeroScene />
+
+          <div className="hero__visual-effects" aria-hidden="true">
             <div className="floating-card card-1">
-              <div className="card-icon"><IconLaptop size={20} /></div>
+              <span className="card-icon"><IconLaptop size={18} /></span>
               <span>Java</span>
             </div>
             <div className="floating-card card-2">
-              <div className="card-icon"><IconAtom size={20} /></div>
+              <span className="card-icon"><IconAtom size={18} /></span>
               <span>React</span>
             </div>
             <div className="floating-card card-3">
-              <div className="card-icon"><IconTool size={20} /></div>
+              <span className="card-icon"><IconTool size={18} /></span>
               <span>Spring</span>
             </div>
           </div>
-          
+
           <div className="hero-photo-container">
-            <div className="hero-photo-glow" />
+            <div className="hero-photo-glow" aria-hidden="true" />
             <figure className="hero-photo">
               {showPhoto ? (
                 <img
@@ -161,10 +130,18 @@ function HeroSection({ profile }) {
             </figure>
           </div>
           <p className="hero-photo-caption">
-            Je transforme des idées en solutions web utiles, solides et inspirantes.
+            Je transforme des idées en solutions web utiles, solides et
+            inspirantes.
           </p>
         </div>
       </div>
+      <a
+        className="hero__scroll-cue"
+        href="#experience"
+        aria-label="Défiler vers mes expériences"
+      >
+        <span aria-hidden="true" />
+      </a>
     </section>
   );
 }

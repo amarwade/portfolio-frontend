@@ -1,134 +1,32 @@
 :root {
-  --bg-deep: #0c1514;
-  --bg-card: rgba(18, 32, 29, 0.9);
-  --surface: rgba(19, 35, 32, 0.94);
-  --surface-soft: rgba(24, 43, 39, 0.84);
-  --border-glow: rgba(94, 234, 212, 0.2);
-  --accent: #5eead4;
-  --accent-strong: #2dd4bf;
-  --gold: #d6b16a;
-  --text: #edf5f1;
-  --text-secondary: #c1d1ca;
-  --text-muted: #9aafa7;
-  --radius-lg: 18px;
-  --shadow-glow: 0 0 40px rgba(45, 212, 191, 0.14);
-  --font-heading: "Space Grotesk", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  --fs-h1: clamp(2.25rem, 5vw, 3.5rem);
-  --fs-h2: clamp(1.75rem, 3.5vw, 2.25rem);
-  --fs-h3: clamp(1.25rem, 2.5vw, 1.5rem);
-  --fs-body: 1rem;
-  --fs-small: 0.875rem;
-  --lh-heading: 1.2;
-  --lh-body: 1.6;
-  --tracking-heading: -0.02em;
-  --tracking-body: 0;
-  --content-max-width: 65ch;
-}
-
-:root[data-theme="light"] {
-  --bg-deep: #ffffff;
-  --bg-card: rgba(255, 255, 255, 0.96);
-  --surface: #ffffff;
-  --surface-soft: #f7faf9;
-  --border-glow: rgba(15, 118, 110, 0.18);
-  --accent: #0f766e;
-  --accent-strong: #0b625b;
-  --accent-hover: #084f49;
-  --accent-soft: #e9f2ed;
-  --accent-border: #c9ddd3;
-  --accent-shadow: 0 10px 26px rgba(15, 118, 110, 0.18);
-  --gold: #9a6b24;
-  --text: #172a26;
-  --text-secondary: #334d45;
-  --text-muted: #536d64;
-  --shadow-glow: 0 0 35px rgba(15, 118, 110, 0.12);
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
-  letter-spacing: var(--tracking-body);
-  background: var(--bg-deep);
-  color: var(--text);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  position: relative;
-  overflow-x: hidden;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p,
-blockquote,
-ul,
-ol,
-small,
-a,
-button,
-input,
-textarea,
-select {
-  margin: 0;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  line-height: var(--lh-heading);
-  letter-spacing: var(--tracking-heading);
-  color: var(--text);
-}
-
-p {
-  margin: 0 0 1rem;
-  max-width: var(--content-max-width);
-  color: var(--text-secondary);
-}
-
-small {
-  font-size: var(--fs-small);
-}
-
-img,
-svg {
-  display: block;
-  max-width: 100%;
-}
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
-
-:focus-visible {
-  outline: 3px solid rgba(80, 140, 255, 0.9);
-  outline-offset: 3px;
-}
-
-:root[data-theme="light"] :focus-visible {
-  outline: 3px solid rgba(37, 99, 235, 0.9);
+  color-scheme: dark;
+  --bg: #0a1019;
+  --bg-raised: #0e1723;
+  --surface: rgba(17, 27, 40, 0.88);
+  --surface-strong: #121e2c;
+  --surface-soft: #172535;
+  --surface-hover: #1b2b3d;
+  --border: rgba(165, 190, 218, 0.14);
+  --border-strong: rgba(115, 224, 207, 0.32);
+  --accent: #73e2cf;
+  --accent-strong: #43cbb7;
+  --accent-soft: rgba(115, 226, 207, 0.12);
+  --violet: #a99aff;
+  --gold: #f0bf80;
+  --text: #f4f7fb;
+  --text-secondary: #c2cede;
+  --text-muted: #93a3b8;
+  --text-faint: #718198;
+  --danger: #ff9a9a;
+  --success: #73e2a8;
+  --radius-sm: 0.75rem;
+  --radius-md: 1.15rem;
+  --radius-lg: 1.75rem;
+  --shadow-card: 0 1.25rem 3.5rem rgba(0, 0, 0, 0.2);
+  --shadow-glow: 0 0 3rem rgba(67, 203, 183, 0.13);
+  --font-heading: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, monospace;
+  --content-width: 74rem;
+  --nav-height: 5rem;
 }

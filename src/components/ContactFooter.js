@@ -24,7 +24,17 @@ function ContactFooter({ profile }) {
           <h2 id="footer-profile-title">Mon profil</h2>
           <p className="site-footer__detail">
             <span className="site-footer__label">Langues</span>
-            <span>{profile.languagesLine}</span>
+            <span className="language-constellation" aria-label="Langues parlées">
+              {profile.languagesLine
+                .split("·")
+                .map((language) => language.trim())
+                .filter(Boolean)
+                .map((language) => (
+                  <span className="language-orbit" key={language}>
+                    {language}
+                  </span>
+                ))}
+            </span>
           </p>
           <p className="site-footer__detail">
             <span className="site-footer__label">Permis</span>
