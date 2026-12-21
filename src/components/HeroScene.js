@@ -29,8 +29,11 @@ function HeroScene() {
     const handlePointerMove = (event) => {
       const bounds = container.getBoundingClientRect();
 
-      pointer.x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 0.28;
-      pointer.y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 0.2;
+      if (!bounds.width || !bounds.height) return;
+
+      const clamp = (value) => Math.max(-1, Math.min(1, value));
+      pointer.x = clamp((event.clientX - bounds.left) / bounds.width - 0.5) * 0.28;
+      pointer.y = clamp((event.clientY - bounds.top) / bounds.height - 0.5) * 0.2;
     };
 
     const renderScene = async () => {
@@ -136,7 +139,8 @@ function HeroScene() {
           renderer.render(scene, camera);
         };
 
-        container.addEventListener("pointermove", handlePointerMove);
+        // La scène ignore les événements (pointer-events: none) : on écoute la fenêtre.
+        window.addEventListener("pointermove", handlePointerMove);
         resize();
 
         resizeHandler = resize;
@@ -180,7 +184,7 @@ function HeroScene() {
       disposed = true;
       window.cancelAnimationFrame(animationFrameId);
       if (resizeHandler) window.removeEventListener("resize", resizeHandler);
-      container.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointermove", handlePointerMove);
       geometries.forEach((geometry) => geometry.dispose());
       materials.forEach((material) => material.dispose());
       renderer?.dispose();

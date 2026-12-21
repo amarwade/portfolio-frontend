@@ -5,6 +5,7 @@ import ContactSection from "./components/ContactSection";
 import ProjectsSection from "./components/ProjectsSection";
 import SkillsSection from "./components/SkillsSection";
 import { skillsByCategory } from "./data/portfolioData";
+import { fallbackProjects } from "./data/projectsData";
 import { getProjects } from "./services/projectService";
 import { sendContactMessage } from "./services/contactService";
 
@@ -30,9 +31,6 @@ test("renders portfolio sections", async () => {
   expect(screen.getByRole("heading", { name: /Certifications/i })).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: /Expériences/i })).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: /Compétences/i })).toBeInTheDocument();
-  expect(
-    screen.getByRole("heading", { level: 3, name: /Langages de programmation/i })
-  ).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: /Projets/i })).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: /Contacts/i })).toBeInTheDocument();
   expect(screen.getByText("Français")).toBeInTheDocument();
@@ -99,6 +97,8 @@ test("validates and submits the contact form", async () => {
   await userEvent.click(screen.getByRole("button", { name: /Envoyer le message/i }));
 
   expect(screen.getByText(/Le nom est requis/i)).toBeInTheDocument();
+  expect(screen.getByLabelText(/Nom complet/i)).toHaveFocus();
+  expect(document.getElementById("contact-form")).toHaveAttribute("novalidate");
   expect(screen.getByText(/L'email est requis/i)).toBeInTheDocument();
   expect(screen.getByText(/Le sujet est requis/i)).toBeInTheDocument();
   expect(screen.getByText(/Le message est requis/i)).toBeInTheDocument();
@@ -132,7 +132,6 @@ test("loads projects and filters by technology", async () => {
 
   render(<ProjectsSection />);
 
-  expect(screen.getByText(/Chargement des projets/i)).toBeInTheDocument();
   expect(await screen.findByText(/Projet Java/i)).toBeInTheDocument();
 
   await userEvent.click(screen.getByRole("button", { name: /React/i }));
@@ -143,20 +142,30 @@ test("loads projects and filters by technology", async () => {
   expect(screen.queryByText(/Projet Java/i)).not.toBeInTheDocument();
 });
 
-test("retries loading projects without reloading the page", async () => {
-  getProjects
-    .mockRejectedValueOnce(new Error("API unavailable"))
-    .mockResolvedValueOnce({
-      data: [
-        { id: "proj-1", title: "Projet Java", description: "API Spring Boot", tech: "Java, Spring Boot" },
-      ],
-    });
+test("keeps the local projects when the API is unavailable", async () => {
+  getProjects.mockRejectedValue(new Error("API unavailable"));
 
   render(<ProjectsSection />);
+  await waitFor(() => expect(getProjects).toHaveBeenCalledTimes(1));
 
-  expect(await screen.findByText(/Impossible de récupérer les projets/i)).toBeInTheDocument();
-  await userEvent.click(screen.getByRole("button", { name: /Réessayer/i }));
+  fallbackProjects.forEach(({ title }) => {
+    expect(screen.getByRole("heading", { level: 3, name: title })).toBeInTheDocument();
+  });
+});
 
-  expect(await screen.findByText(/Projet Java/i)).toBeInTheDocument();
-  expect(getProjects).toHaveBeenCalledTimes(2);
+test("replaces local projects with API projects, most relevant first", async () => {
+  getProjects.mockResolvedValue({
+    data: [
+      { id: 99, title: "Nouveau projet", description: "", tech: "Java" },
+      { id: 3, title: "Dépenses", description: "", tech: "Java" },
+      { id: 2, title: "Blog", description: "", tech: "Java" },
+    ],
+  });
+
+  render(<ProjectsSection />);
+  await screen.findByText("Nouveau projet");
+
+  expect(
+    screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)
+  ).toEqual(["Blog", "Dépenses", "Nouveau projet"]);
 });

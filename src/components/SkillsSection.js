@@ -42,11 +42,10 @@ function SkillsSection({ categories }) {
       <SectionHeading
         eyebrow="Mon expertise"
         title="Compétences techniques"
-        description="Technologies et outils que j’utilise au quotidien"
+        description="Technologies et outils pratiqués en formation, en stage et en projet"
         className="skills-heading"
       />
       
-      <h3 className="skills-subtitle">Langages de programmation</h3>
       <div className="skills-grid-modern">
         {categories.map((category, index) => {
           const IconComponent = categoryIcons[category.id] || IconSettings;

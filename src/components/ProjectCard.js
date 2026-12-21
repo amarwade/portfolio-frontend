@@ -13,7 +13,7 @@ function ProjectCard({ project, index }) {
           <IconLaptop size={24} />
         </div>
         <span className="project-number">
-          Projets {String(index + 1).padStart(2, '0')}
+          Projet {String(index + 1).padStart(2, '0')}
         </span>
       </div>
 

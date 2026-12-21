@@ -187,7 +187,7 @@
   }
 }
 
-@media (max-width: 780px) {
+@media (max-width: 1000px) {
   .nav-container {
     width: calc(100% - 2.25rem);
   }

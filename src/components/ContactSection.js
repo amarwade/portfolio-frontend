@@ -159,6 +159,8 @@ function ContactSection() {
 
     // Validate all fields before submitting
     if (!validateForm()) {
+      const firstInvalid = Object.keys(formData).find((key) => validateField(key, formData[key]));
+      event.currentTarget.elements.namedItem(firstInvalid)?.focus();
       return; // Stop if validation fails
     }
 
@@ -194,7 +196,7 @@ function ContactSection() {
         className="contact-heading"
       />
 
-      <form id="contact-form" className="contact-form enhanced" onSubmit={onSubmit}>
+      <form id="contact-form" className="contact-form enhanced" onSubmit={onSubmit} noValidate>
         <div className="form-group">
           <label className="field-label" htmlFor="contact-name">
             Nom complet <span aria-hidden="true">*</span>

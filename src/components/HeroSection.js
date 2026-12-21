@@ -79,6 +79,9 @@ function HeroSection({ profile }) {
             <a className="button secondary enhanced" href="#contact">
               Me contacter
             </a>
+            <a className="button secondary enhanced" href={profile.cvUrl} download>
+              Télécharger mon CV
+            </a>
           </div>
 
           <div className="hero__meta">

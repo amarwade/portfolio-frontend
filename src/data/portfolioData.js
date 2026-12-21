@@ -90,18 +90,6 @@ export const experienceData = [
       "Livraison d’un cahier des charges, d’un plan d’action en quatre phases et 23 actions, d’un planning TeamGantt et de comptes rendus au tuteur",
     ],
   },
-  {
-    id: "portfolio-full-stack",
-    period: "Projet personnel · en production",
-    title: "Portfolio full stack",
-    organization: "Spring Boot · React · PostgreSQL",
-    highlights: [
-      "Conception et déploiement de bout en bout : API REST documentée et testée, frontend React et base PostgreSQL hébergée sur Neon",
-      "Sécurisation avec Spring Security et OAuth2, variables d’environnement et configurations distinctes pour le développement et la production",
-      "Déploiement du backend sur Render et du frontend sur Vercel, avec dépôts GitHub séparés",
-      "Gestion du projet en sprints et tests à chaque étape",
-    ],
-  },
 ];
 
 export const skillsByCategory = [
