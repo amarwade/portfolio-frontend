@@ -1,6 +1,4 @@
 import { useState } from "react";
-import { IconAtom, IconLaptop, IconTool } from "./Icons";
-import HeroScene from "./HeroScene";
 
 function initialsFromName(name) {
   if (!name || typeof name !== "string") return "?";
@@ -32,11 +30,6 @@ function HeroSection({ profile }) {
     >
       <div className="hero__grid">
         <div className="hero__content">
-          <div className="hero__badge">
-            <span className="badge-pulse" aria-hidden="true" />
-            {profile.eyebrow ?? "Portfolio"}
-          </div>
-
           <p className="hero__overline">Portfolio · Développement logiciel</p>
           <h1 className="hero__subtitle" id="hero-heading">
             {nameParts.length > 1 ? (
@@ -93,26 +86,12 @@ function HeroSection({ profile }) {
         </div>
 
         <div className="hero__visual">
-          <div className="hero__visual-orbit" aria-hidden="true" />
-          <HeroScene />
+          <div className="hero-portrait">
+            <p className="hero-portrait__status">
+              <span className="hero-portrait__status-dot" aria-hidden="true" />
+              {profile.availability.status}
+            </p>
 
-          <div className="hero__visual-effects" aria-hidden="true">
-            <div className="floating-card card-1">
-              <span className="card-icon"><IconLaptop size={18} /></span>
-              <span>Java</span>
-            </div>
-            <div className="floating-card card-2">
-              <span className="card-icon"><IconAtom size={18} /></span>
-              <span>React</span>
-            </div>
-            <div className="floating-card card-3">
-              <span className="card-icon"><IconTool size={18} /></span>
-              <span>Spring</span>
-            </div>
-          </div>
-
-          <div className="hero-photo-container">
-            <div className="hero-photo-glow" aria-hidden="true" />
             <figure className="hero-photo">
               {showPhoto ? (
                 <img
@@ -130,12 +109,20 @@ function HeroSection({ profile }) {
                   {initials}
                 </div>
               )}
+              {profile.heroTags.map((tag, index) => (
+                <span key={tag} className={`hero-tag hero-tag--${index + 1}`} aria-hidden="true">
+                  &lt;/&gt; {tag}
+                </span>
+              ))}
+              <figcaption className="hero-search">
+                <span className="hero-search__label">Recherche</span>
+                <strong className="hero-search__title">{profile.availability.position}</strong>
+                <span className="hero-search__period">{profile.availability.period}</span>
+              </figcaption>
             </figure>
+
+            <p className="hero-portrait__role">{profile.role}</p>
           </div>
-          <p className="hero-photo-caption">
-            Je transforme des idées en solutions web utiles, solides et
-            inspirantes.
-          </p>
         </div>
       </div>
       <a

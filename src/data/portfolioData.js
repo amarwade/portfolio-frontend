@@ -1,12 +1,18 @@
 export const profileData = {
   name: "Amar WADE",
   title: "Élève-ingénieur en informatique — Stage assistant ingénieur",
-  eyebrow: "Recherche d’un stage assistant ingénieur de 8 semaines · juin–août 2027",
   pitch:
     "Élève-ingénieur en informatique en 2ᵉ année à l’EILCO, je recherche un stage d’assistant ingénieur de 8 semaines entre début juin et fin août 2027. Je conçois des applications web sécurisées en Java et Spring Boot, du backend au déploiement cloud avec Docker et CI/CD. J’ai déjà travaillé en entreprise dans une équipe Agile Scrum et mène des projets concrets en équipe et en autonomie.",
   heroTagline: "Java & Spring Boot · Applications web sécurisées · Cloud & CI/CD",
   heroImage: "/photo-profil.png",
   heroImageAlt: "Amar WADE — développeur Java et applications web",
+  heroTags: ["Java", "Spring Boot"],
+  availability: {
+    status: "Disponible · Stage juin–août 2027",
+    position: "Stage assistant ingénieur",
+    period: "8 semaines · juin → août 2027",
+  },
+  role: "Élève-ingénieur en informatique · EILCO",
   location: "Calais, France",
   email: "amarwade927@gmail.com",
   phone: "+33 7 45 65 12 33",
@@ -73,7 +79,7 @@ export const experienceData = [
     period: "Juin – juillet 2025 · Stage de 2 mois",
     title: "Développeur d’application web",
     organization: "InTouch Group — Sénégal",
-    logo: { src: "/logos/intouch.png", alt: "Logo InTouch", width: 256, height: 256 },
+    logo: { src: "/logos/intouch.png", alt: "Logo TouchPoint by InTouch", width: 474, height: 474 },
     highlights: [
       "Analyse des besoins des équipes métiers et développement d’une application web sécurisée avec Spring Boot et Vaadin",
       "Mise en place de l’authentification et de la gestion des accès avec Spring Security et Keycloak (OAuth2)",
@@ -86,7 +92,7 @@ export const experienceData = [
     period: "Janvier – juin 2026",
     title: "Responsable terrain — Projet solidaire",
     organization: "FACE Côte d’Opale — Calais",
-    logo: { src: "/logos/face.png", alt: "Logo de la Fondation FACE", width: 150, height: 87 },
+    logo: { src: "/logos/face.png", alt: "Logo de FACE Côte d’Opale", width: 800, height: 464 },
     highlights: [
       "Pilotage, en groupe de trois étudiants, d’une action de sensibilisation aux programmes « Tissons du lien » et « Sénior Move » auprès des seniors isolés du Calaisis",
       "Organisation de deux sorties terrain : distribution de flyers, questionnaires et échanges avec plusieurs dizaines de seniors",

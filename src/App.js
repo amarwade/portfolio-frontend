@@ -29,7 +29,7 @@ function App() {
         <div className="page-atmosphere__grid" />
       </div>
       
-      <Navigation />
+      <Navigation cvUrl={profileData.cvUrl} />
       
       <div className="app-shell">
         <a className="skip-link" href="#main-content">

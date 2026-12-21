@@ -12,17 +12,47 @@ const Icons = {
   Mail: () => <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>,
 };
 
-function Navigation() {
+const navItems = [
+  { id: 'about', label: 'Accueil', Icon: Icons.Home },
+  { id: 'experience', label: 'Expériences', Icon: Icons.TrendingUp },
+  { id: 'formation', label: 'Formations', Icon: Icons.GraduationCap },
+  { id: 'certifications', label: 'Certifications', Icon: Icons.Award },
+  { id: 'skills', label: 'Compétences', Icon: Icons.Code },
+  { id: 'projects', label: 'Projets', Icon: Icons.Briefcase },
+  { id: 'contact', label: 'Contacts', Icon: Icons.Mail },
+];
+
+// Section affichée : la dernière dont le haut a dépassé le tiers de l'écran.
+const findActiveSection = () => {
+  const { scrollHeight } = document.documentElement;
+  const atBottom = window.scrollY > 0 && window.innerHeight + window.scrollY >= scrollHeight - 2;
+  if (atBottom) return navItems[navItems.length - 1].id;
+
+  const passed = navItems.filter(({ id }) => {
+    const section = document.getElementById(id);
+    return section && section.getBoundingClientRect().top <= window.innerHeight / 3;
+  });
+  return passed.length > 0 ? passed[passed.length - 1].id : navItems[0].id;
+};
+
+function Navigation({ cvUrl }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState(navItems[0].id);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
+      setActiveSection(findActiveSection());
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -44,16 +74,6 @@ function Navigation() {
     }
   };
 
-  const navItems = [
-    { id: 'about', label: 'Accueil', Icon: Icons.Home },
-    { id: 'experience', label: 'Expériences', Icon: Icons.TrendingUp },
-    { id: 'formation', label: 'Formations', Icon: Icons.GraduationCap },
-    { id: 'certifications', label: 'Certifications', Icon: Icons.Award },
-    { id: 'skills', label: 'Compétences', Icon: Icons.Code },
-    { id: 'projects', label: 'Projets', Icon: Icons.Briefcase },
-    { id: 'contact', label: 'Contacts', Icon: Icons.Mail },
-  ];
-
   return (
     <>
       <nav className={`navigation ${isScrolled ? 'scrolled' : ''}`}>
@@ -69,7 +89,8 @@ function Navigation() {
                 <li key={item.id} className="nav-item">
                   <button
                     type="button"
-                    className="nav-link"
+                    className={`nav-link ${activeSection === item.id ? 'active' : ''}`}
+                    aria-current={activeSection === item.id ? 'location' : undefined}
                     onClick={() => scrollToSection(item.id)}
                     aria-label={`Aller à la section ${item.label}`}
                   >
@@ -82,6 +103,9 @@ function Navigation() {
           </div>
 
           <div className="nav-actions">
+            <a className="nav-cv" href={cvUrl} download aria-label="Télécharger mon CV">
+              CV <span aria-hidden="true">↓</span>
+            </a>
             <button
               type="button"
               className="mobile-menu-toggle"
