@@ -733,10 +733,20 @@ main > .section + .section::before {
   color: var(--accent);
 }
 
-.experience-icon img {
-  width: 1.5rem;
-  height: 1.5rem;
-  object-fit: contain;
+.experience-logo {
+  display: grid;
+  min-width: 3.25rem;
+  height: 3.25rem;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0.4rem;
+  border-radius: 0.85rem;
+  background: #fff;
+}
+
+.experience-logo img {
+  width: auto;
+  height: 2.4rem;
 }
 
 .experience-period,
@@ -918,6 +928,43 @@ main > .section + .section::before {
   color: var(--accent);
 }
 
+.skills-group-title {
+  margin-bottom: 1.1rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.skills-group-title--other {
+  margin-top: 2.75rem;
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.other-skills {
+  margin: 0;
+  border-top: 1px solid var(--border);
+}
+
+.other-skills__row {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.86rem;
+}
+
+.other-skills dt {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.other-skills dd {
+  margin: 0;
+  color: var(--text-muted);
+}
+
 .skills-grid-modern {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -946,8 +993,9 @@ main > .section + .section::before {
   height: 2.5rem;
   flex: 0 0 auto;
   place-items: center;
-  border: 1px solid;
+  border: 1px solid var(--border-strong);
   border-radius: 0.8rem;
+  background: var(--accent-soft);
   color: var(--accent);
 }
 
@@ -960,24 +1008,14 @@ main > .section + .section::before {
   overflow-wrap: anywhere;
 }
 
-.skill-count-modern {
-  display: grid;
-  width: 1.7rem;
-  height: 1.7rem;
-  flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-}
-
 .skill-tags-container,
 .tech-list {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .skill-tag,
@@ -993,6 +1031,12 @@ main > .section + .section::before {
   font-size: 0.72rem;
   line-height: 1.35;
   overflow-wrap: anywhere;
+}
+
+.skill-tag--main {
+  padding: 0.45rem 0.8rem;
+  font-size: 0.84rem;
+  font-weight: 600;
 }
 
 .skill-tag:hover {
@@ -1661,6 +1705,10 @@ textarea.form-input {
 
   .formation-card-compact {
     margin-left: 0.6rem;
+  }
+
+  .other-skills__row {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .cert-item {

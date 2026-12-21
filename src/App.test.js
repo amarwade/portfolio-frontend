@@ -4,7 +4,7 @@ import App from "./App";
 import ContactSection from "./components/ContactSection";
 import ProjectsSection from "./components/ProjectsSection";
 import SkillsSection from "./components/SkillsSection";
-import { skillsByCategory } from "./data/portfolioData";
+import { mainSkills, otherSkills } from "./data/portfolioData";
 import { fallbackProjects } from "./data/projectsData";
 import { getProjects } from "./services/projectService";
 import { sendContactMessage } from "./services/contactService";
@@ -30,7 +30,7 @@ test("renders portfolio sections", async () => {
   expect(screen.getByRole("heading", { name: /^Formations$/i })).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: /Certifications/i })).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: /Expériences/i })).toBeInTheDocument();
-  expect(screen.getByRole("heading", { name: /Compétences/i })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: /Compétences techniques/i })).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: /Projets/i })).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: /Contacts/i })).toBeInTheDocument();
   expect(screen.getByText("Français")).toBeInTheDocument();
@@ -38,6 +38,8 @@ test("renders portfolio sections", async () => {
   expect(screen.getByText("Wolof")).toBeInTheDocument();
   expect(screen.getByText(/stage assistant ingénieur de 8 semaines/i)).toBeInTheDocument();
   expect(screen.getByText(/Juin – juillet 2025/)).toBeInTheDocument();
+  expect(screen.getByRole("img", { name: "Logo InTouch" })).toBeInTheDocument();
+  expect(screen.getByRole("img", { name: "Logo de la Fondation FACE" })).toBeInTheDocument();
   expect(screen.getByText(/Machine Learning A-Z/)).toBeInTheDocument();
   expect(screen.getByRole("link", { name: /LinkedIn/i })).toHaveAttribute(
     "href",
@@ -45,49 +47,20 @@ test("renders portfolio sections", async () => {
   );
 });
 
-test("renders the added skills and matching calculated category counts", () => {
-  render(<SkillsSection categories={skillsByCategory} />);
+test("separates main skills from other technologies", () => {
+  render(<SkillsSection mainSkills={mainSkills} otherSkills={otherSkills} />);
 
-  const additionsByCategory = {
-    Backend: { count: 10, skills: ["Node.js", "Express"] },
-    Frontend: { count: 8, skills: ["JavaFX"] },
-    "Bases de données": { count: 9, skills: ["SQLite", "MongoDB"] },
-    Sécurité: {
-      count: 6,
-      skills: [
-        "bcrypt",
-        "Sessions sécurisées (cookies httpOnly / sameSite)",
-        "Rate limiting",
-      ],
-    },
-    "Systèmes & réseaux": {
-      count: 6,
-      skills: ["Modbus TCP", "TCP/IP"],
-    },
-    "Outils & méthodes": {
-      count: 10,
-      skills: ["TeamGantt", "Documentation technique"],
-    },
-    "Systèmes embarqués": { count: 2, skills: ["C (Arduino)", "VHDL"] },
-    "Calcul, signal et IA": {
-      count: 2,
-      skills: ["MATLAB", "Machine Learning (en cours)"],
-    },
-  };
+  expect(screen.getByRole("heading", { name: "Compétences principales" })).toBeInTheDocument();
+  expect(
+    screen.getByRole("heading", { name: "Autres technologies pratiquées" })
+  ).toBeInTheDocument();
 
-  Object.entries(additionsByCategory).forEach(([category, { count, skills }]) => {
-    const categoryData = skillsByCategory.find((item) => item.title === category);
-    expect(categoryData.items).toHaveLength(count);
-    skills.forEach((skill) => {
-      expect(screen.getByText(skill)).toBeInTheDocument();
-    });
-  });
-
-  const renderedCounts = skillsByCategory.map(({ items }) => String(items.length));
-  [...new Set(renderedCounts)].forEach((count) => {
-    expect(screen.getAllByText(count)).toHaveLength(
-      renderedCounts.filter((renderedCount) => renderedCount === count).length
-    );
+  expect(screen.getAllByRole("listitem").map((item) => item.textContent)).toEqual(
+    mainSkills.flatMap(({ items }) => items)
+  );
+  otherSkills.forEach(({ title, items }) => {
+    expect(screen.getByText(title)).toBeInTheDocument();
+    expect(screen.getByText(items.join(" · "))).toBeInTheDocument();
   });
 });
 

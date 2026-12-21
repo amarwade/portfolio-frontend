@@ -10,7 +10,8 @@ import ContactFooter from "./components/ContactFooter";
 import Navigation from "./components/Navigation";
 import {
   profileData,
-  skillsByCategory,
+  mainSkills,
+  otherSkills,
   formationData,
   certificationData,
   experienceData,
@@ -40,7 +41,7 @@ function App() {
           <ExperienceSection items={experienceData} />
           <FormationSection items={formationData} />
           <CertificationsSection items={certificationData} />
-          <SkillsSection categories={skillsByCategory} />
+          <SkillsSection mainSkills={mainSkills} otherSkills={otherSkills} />
           <ProjectsSection />
           <ContactSection />
         </main>

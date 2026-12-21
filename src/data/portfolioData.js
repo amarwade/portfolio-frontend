@@ -20,22 +20,23 @@ export const profileData = {
 export const formationData = [
   {
     id: "eilco-engineering-cycle",
-    period: "2025 – 2027",
-    title: "Cycle ingénieur en informatique (2ᵉ année en cours)",
-    institution: "EILCO — École d’Ingénieurs du Littoral Côte d’Opale, Calais",
+    period: "2025 – 2028",
+    title: "Ingénierie en informatique (2ᵉ année en cours)",
+    institution: "École d’Ingénieurs du Littoral Côte d’Opale (EILCO), Calais",
+    detail: "En cours",
   },
   {
     id: "dut",
     period: "2023 – 2025",
-    title: "DUT Informatique",
+    title: "Diplôme Universitaire de Technologie (DUT) en Informatique",
     institution: "École Supérieure Polytechnique (ESP) — Dakar, Sénégal",
     detail: "Mention Bien",
   },
   {
     id: "bac",
     period: "2022 – 2023",
-    title: "Baccalauréat scientifique (S2)",
-    institution: "Sénégal",
+    title: "Baccalauréat en science expérimentale (S2)",
+    institution: "Lycée de Mbacké, Sénégal",
     detail: "Mention Bien",
   },
 ];
@@ -72,6 +73,7 @@ export const experienceData = [
     period: "Juin – juillet 2025 · Stage de 2 mois",
     title: "Développeur d’application web",
     organization: "InTouch Group — Sénégal",
+    logo: { src: "/logos/intouch.png", alt: "Logo InTouch", width: 256, height: 256 },
     highlights: [
       "Analyse des besoins des équipes métiers et développement d’une application web sécurisée avec Spring Boot et Vaadin",
       "Mise en place de l’authentification et de la gestion des accès avec Spring Security et Keycloak (OAuth2)",
@@ -84,6 +86,7 @@ export const experienceData = [
     period: "Janvier – juin 2026",
     title: "Responsable terrain — Projet solidaire",
     organization: "FACE Côte d’Opale — Calais",
+    logo: { src: "/logos/face.png", alt: "Logo de la Fondation FACE", width: 150, height: 87 },
     highlights: [
       "Pilotage, en groupe de trois étudiants, d’une action de sensibilisation aux programmes « Tissons du lien » et « Sénior Move » auprès des seniors isolés du Calaisis",
       "Organisation de deux sorties terrain : distribution de flyers, questionnaires et échanges avec plusieurs dizaines de seniors",
@@ -92,85 +95,98 @@ export const experienceData = [
   },
 ];
 
-export const skillsByCategory = [
+// Compétences maîtrisées : chacune doit pouvoir être défendue en entretien.
+export const mainSkills = [
   {
     id: "backend",
     title: "Backend",
     items: [
-      "Java (principal)",
+      "Java",
       "Spring Boot",
-      "Spring Security",
-      "JPA / Hibernate",
-      "PHP",
-      "API REST",
-      "OpenAPI / Swagger",
-      "Python",
-      "Node.js",
-      "Express",
-    ],
+      "API REST"
+    ]
   },
   {
     id: "frontend",
     title: "Frontend",
     items: [
-      "JavaScript",
-      "TypeScript",
-      "HTML / CSS",
       "React",
-      "Vaadin Flow",
-      "Tailwind CSS",
-      "Angular (bases)",
-      "JavaFX",
-    ],
+      "JavaScript",
+      "HTML / CSS",
+      "Vaadin Flow"
+    ]
+  },
+  {
+    id: "ai",
+    title: "Python & IA",
+    items: [
+      "Python",
+      "Machine Learning (bases)"
+    ]
   },
   {
     id: "databases",
     title: "Bases de données",
     items: [
       "MySQL",
-      "PostgreSQL",
-      "Oracle",
-      "PL/SQL",
-      "Redis (cache)",
-      "Modélisation relationnelle",
-      "Indexation",
-      "SQLite",
-      "MongoDB",
-    ],
+      "PostgreSQL"
+    ]
   },
   {
     id: "security",
     title: "Sécurité",
     items: [
-      "OAuth2 / Keycloak",
-      "JWT",
-      "OWASP Top 10",
-      "bcrypt",
-      "Sessions sécurisées (cookies httpOnly / sameSite)",
-      "Rate limiting",
-    ],
+      "Spring Security",
+      "OAuth2 / Keycloak"
+    ]
   },
   {
     id: "devops",
-    title: "DevOps & Cloud",
+    title: "DevOps & méthodes",
     items: [
       "Docker",
-      "Docker Compose",
       "GitHub Actions",
-      "GitLab CI",
-      "Vercel",
-      "Render",
-      "Neon",
-      "AWS / Azure (notions)",
-    ],
+      "Git / GitHub",
+      "Agile / Scrum"
+    ]
+  }
+];
+
+// Technologies déjà pratiquées, présentées de façon plus discrète.
+export const otherSkills = [
+  {
+    id: "other-development",
+    title: "Développement",
+    items: [
+      "Node.js",
+      "Express",
+      "PHP",
+      "C",
+      "TypeScript",
+      "JPA / Hibernate",
+      "OpenAPI / Swagger",
+      "Tailwind CSS",
+      "JavaFX"
+    ]
   },
   {
-    id: "testing",
-    title: "Tests",
-    items: ["JUnit 5", "Mockito", "Spring Boot Test", "Postman / Newman"],
+    id: "other-data-security",
+    title: "Données & sécurité",
+    items: [
+      "SQLite",
+      "Oracle / PL/SQL",
+      "MongoDB",
+      "Redis (cache)",
+      "Modélisation relationnelle",
+      "JWT",
+      "OWASP Top 10",
+      "bcrypt",
+      "Sessions sécurisées",
+      "Rate limiting"
+    ]
   },
   {
-    id: "architecture",
+    id: "other-architecture",
     title: "Architecture",
     items: [
       "MVC",
@@ -178,38 +194,37 @@ export const skillsByCategory = [
       "SOLID",
       "Design patterns",
       "Clean Architecture",
-      "UML",
-    ],
+      "UML"
+    ]
   },
   {
-    id: "tools",
-    title: "Outils & méthodes",
+    id: "other-tools",
+    title: "Tests, outils & systèmes",
     items: [
-      "Git",
-      "GitHub",
-      "GitLab",
+      "JUnit 5",
+      "Mockito",
+      "Spring Boot Test",
+      "Postman / Newman",
       "Maven",
-      "IntelliJ",
-      "VS Code",
+      "GitLab CI",
       "Jira",
-      "Agile / Scrum",
-      "TeamGantt",
-      "Documentation technique",
-    ],
+      "Linux (Ubuntu)",
+      "Bash",
+      "SSH",
+      "Nginx",
+      "TCP/IP"
+    ]
   },
   {
-    id: "systems",
-    title: "Systèmes & réseaux",
-    items: ["Linux (Ubuntu)", "Bash", "SSH", "Nginx", "Modbus TCP", "TCP/IP"],
-  },
-  {
-    id: "embedded-systems",
-    title: "Systèmes embarqués",
-    items: ["C (Arduino)", "VHDL"],
-  },
-  {
-    id: "computing-signal-ai",
-    title: "Calcul, signal et IA",
-    items: ["MATLAB", "Machine Learning (en cours)"],
-  },
+    id: "other-basics",
+    title: "Notions",
+    items: [
+      "Angular",
+      "AWS / Azure",
+      "MATLAB",
+      "VHDL",
+      "Arduino",
+      "Modbus TCP"
+    ]
+  }
 ];

@@ -1,42 +1,23 @@
-import { 
-  IconSettings, 
-  IconDatabase, 
-  IconRocket,
-  IconLightbulb,
-  IconLaptop,
-  IconTool,
+import {
   IconAtom,
-} from './Icons';
+  IconDatabase,
+  IconLaptop,
+  IconRocket,
+  IconSettings,
+  IconTool,
+} from "./Icons";
 import SectionHeading from "./SectionHeading";
 
-// Map category IDs to icons
 const categoryIcons = {
   backend: IconRocket,
   frontend: IconLaptop,
+  ai: IconAtom,
   databases: IconDatabase,
   security: IconSettings,
-  devops: IconRocket,
-  testing: IconTool,
-  architecture: IconLightbulb,
-  tools: IconTool,
-  systems: IconLaptop,
-  "embedded-systems": IconTool,
-  "computing-signal-ai": IconAtom,
+  devops: IconTool,
 };
 
-const categoryColors = {
-  backend: { bg: '#0f766e', border: '#5eead4', glow: 'rgba(15, 118, 110, 0.18)' },
-  frontend: { bg: '#256d78', border: '#72c6c4', glow: 'rgba(37, 109, 120, 0.18)' },
-  databases: { bg: '#9a6b24', border: '#d6b16a', glow: 'rgba(154, 107, 36, 0.18)' },
-  security: { bg: '#55786c', border: '#9bc5af', glow: 'rgba(85, 120, 108, 0.18)' },
-  devops: { bg: '#456b86', border: '#8db7cd', glow: 'rgba(69, 107, 134, 0.18)' },
-  testing: { bg: '#287e89', border: '#85d1d0', glow: 'rgba(40, 126, 137, 0.18)' },
-  architecture: { bg: '#55786c', border: '#9bc5af', glow: 'rgba(85, 120, 108, 0.18)' },
-  tools: { bg: '#456b86', border: '#8db7cd', glow: 'rgba(69, 107, 134, 0.18)' },
-  systems: { bg: '#287e89', border: '#85d1d0', glow: 'rgba(40, 126, 137, 0.18)' },
-};
-
-function SkillsSection({ categories }) {
+function SkillsSection({ mainSkills, otherSkills }) {
   return (
     <section id="skills" className="section section-cv reveal-on-scroll">
       <SectionHeading
@@ -45,56 +26,43 @@ function SkillsSection({ categories }) {
         description="Technologies et outils pratiqués en formation, en stage et en projet"
         className="skills-heading"
       />
-      
+
+      <h3 className="skills-group-title">Compétences principales</h3>
       <div className="skills-grid-modern">
-        {categories.map((category, index) => {
-          const IconComponent = categoryIcons[category.id] || IconSettings;
-          const colors = categoryColors[category.id] || categoryColors.tools;
-          
+        {mainSkills.map(({ id, title, items }) => {
+          const IconComponent = categoryIcons[id] || IconSettings;
+
           return (
-            <div 
-              key={category.id} 
-              className="skill-category-modern"
-              style={{ 
-                animationDelay: `${index * 0.1}s`,
-                '--category-color': colors.bg,
-                '--category-border': colors.border,
-                '--category-glow': colors.glow
-              }}
-            >
+            <div key={id} className="skill-category-modern">
               <div className="skill-category-header-modern">
-                <div 
-                  className="skill-icon-modern"
-                  style={{ 
-                    background: `linear-gradient(135deg, ${colors.bg}20, ${colors.bg}10)`,
-                    borderColor: colors.border
-                  }}
-                >
+                <div className="skill-icon-modern">
                   <IconComponent size={22} />
                 </div>
-                <h3 className="skill-category-title-modern">{category.title}</h3>
-                <span className="skill-count-modern">{category.items.length}</span>
+                <h4 className="skill-category-title-modern">{title}</h4>
               </div>
-              
-              <div className="skill-tags-container">
-                {category.items.map((skill, skillIndex) => (
-                  <span 
-                    key={skill} 
-                    className="skill-tag"
-                    style={{ 
-                      animationDelay: `${index * 0.1 + skillIndex * 0.03}s`,
-                      borderColor: colors.border,
-                      background: `linear-gradient(135deg, ${colors.bg}15, transparent)`
-                    }}
-                  >
+              <ul className="skill-tags-container">
+                {items.map((skill) => (
+                  <li key={skill} className="skill-tag skill-tag--main">
                     {skill}
-                  </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           );
         })}
       </div>
+
+      <h3 className="skills-group-title skills-group-title--other">
+        Autres technologies pratiquées
+      </h3>
+      <dl className="other-skills">
+        {otherSkills.map(({ id, title, items }) => (
+          <div key={id} className="other-skills__row">
+            <dt>{title}</dt>
+            <dd>{items.join(" · ")}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }
