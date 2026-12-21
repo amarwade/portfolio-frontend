@@ -35,7 +35,7 @@ const findActiveSection = () => {
   return passed.length > 0 ? passed[passed.length - 1].id : navItems[0].id;
 };
 
-function Navigation({ cvUrl }) {
+function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState(navItems[0].id);
@@ -103,9 +103,6 @@ function Navigation({ cvUrl }) {
           </div>
 
           <div className="nav-actions">
-            <a className="nav-cv" href={cvUrl} download aria-label="Télécharger mon CV">
-              CV <span aria-hidden="true">↓</span>
-            </a>
             <button
               type="button"
               className="mobile-menu-toggle"
