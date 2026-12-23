@@ -2,7 +2,20 @@
 
 Portfolio personnel d’Amar WADE, élève-ingénieur en informatique à l’EILCO. Le site présente son parcours, ses expériences, ses compétences, ses certifications et ses projets. Il permet également de télécharger son CV et de le contacter.
 
+**Site en ligne : [portfolio-frontend-azure-three.vercel.app](https://portfolio-frontend-azure-three.vercel.app/)** · API : [amarwade/-portfolio-backend](https://github.com/amarwade/-portfolio-backend)
+
 ## Aperçu
+
+![Accueil du portfolio : présentation, recherche de stage et liens vers les projets, le contact et le CV](docs/captures/accueil.webp)
+
+<table>
+<tr>
+<td width="70%" valign="top"><img src="docs/captures/projets.webp" alt="Section Projets : étude de cas du blog communautaire avec capture, réalisations et architecture" width="100%"><br><sub>Projets présentés en études de cas, avec captures</sub></td>
+<td width="30%" valign="top"><img src="docs/captures/mobile.webp" alt="Accueil du portfolio sur mobile" width="100%"><br><sub>Version mobile</sub></td>
+</tr>
+</table>
+
+## Profil
 
 - **Profil :** élève-ingénieur en informatique, en 2ᵉ année du cycle ingénieur
 - **Objectif :** stage assistant ingénieur de 8 semaines, entre début juin et fin août 2027
@@ -22,7 +35,8 @@ Portfolio personnel d’Amar WADE, élève-ingénieur en informatique à l’EIL
 
 - Présentation du profil et du parcours académique
 - Sections dédiées aux expériences, compétences et certifications
-- Récupération des projets depuis l’API et filtrage par technologie
+- Projets principaux présentés en études de cas : réalisations, architecture, captures et visionneuse plein écran
+- Liste des projets fournie par l’API, avec une copie locale qui garde le site complet quand l’API est en veille
 - Formulaire de contact connecté à l’API
 - Téléchargement du CV
 - Navigation adaptée aux appareils mobiles
