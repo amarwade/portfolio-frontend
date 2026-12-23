@@ -33,7 +33,7 @@ function ProjectsSection() {
       <SectionHeading
         eyebrow="Réalisations"
         title="Projets"
-        description="Trois projets détaillés, captures à l'appui, du besoin à l'architecture, puis le reste de mes réalisations. Cliquez sur une capture pour l'agrandir ; chaque projet renvoie à son code source."
+        description="Mes projets principaux en détail, captures à l'appui, du besoin à l'architecture, puis le reste de mes réalisations. Cliquez sur une capture pour l'agrandir ; chaque projet renvoie à son code source."
         className="projects-header"
       />
 

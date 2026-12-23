@@ -202,25 +202,25 @@ export const fallbackProjects = [
     summary:
       "Suivi et catégorisation des dépenses personnelles, structuré en MVC selon les principes SOLID, avec persistance sur fichiers.",
     tech: "Java, POO, File I/O",
-    githubLink: "https://github.com/amarwade/gestion-depenses",
+    githubLink: "https://github.com/amarwade/Application-de-gestion-des-depenses-en-console",
   },
   {
     id: 6,
     title: "Commandes de restaurant",
     context: "Application console",
     summary:
-      "Simulation des commandes d'un restaurant : clients, plats commandés et calcul automatique des montants, avec des structures C.",
+      "Prise de commande dans un restaurant : carte avec les prix, choix de plusieurs plats, bilan de la commande et estimation du temps d'attente.",
     tech: "C",
     githubLink: "https://github.com/amarwade/Projet-Kassu-Resto-",
   },
   {
     id: 5,
     title: "Sudoku",
-    context: "Application console",
+    context: "Application console · projet d'équipe",
     summary:
       "Génération de grilles, saisie interactive et vérification de la validité des solutions.",
     tech: "C",
-    githubLink: "https://github.com/mame-diarr/Projet_Sudoku_ING1",
+    githubLink: "https://github.com/amarwade/Projet_Sudoku_ING1",
   },
 ];
 
