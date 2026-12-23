@@ -156,12 +156,44 @@ export const fallbackProjects = [
   },
   {
     id: 4,
+    featured: true,
     title: "Daral bi, vente de bétail",
-    context: "Application web",
+    context: "Projet d'équipe, repris et réécrit",
     summary:
-      "Plateforme de mise en relation entre vendeurs et acheteurs de bétail : publication d'annonces, consultation des offres et gestion des utilisateurs.",
-    tech: "PHP, JavaScript, MySQL, HTML, CSS",
-    githubLink: "https://github.com/m0hameddiagne/Daral-Bi-Vente-de-betails",
+      "Une place de marché où les éleveurs du Sénégal publient leurs moutons, chèvres et bovins, et où les acheteurs réservent en ligne. Parti d'un projet d'équipe, j'ai réécrit l'application en gardant l'historique Git du groupe.",
+    highlights: [
+      "Formulaires protégés par jeton CSRF, politique CSP stricte, mots de passe hachés et limitation des tentatives de connexion",
+      "Photos vérifiées à l'envoi (type réel du fichier, dimensions) et renommées aléatoirement",
+      "Réservation d'une bête dans une transaction SQL verrouillée, pour qu'elle ne soit jamais vendue deux fois",
+      "Espace vendeur (annonces, commandes reçues, suivi de livraison) et administration avec statistiques",
+      "Code organisé entre public/ (pages servies) et src/ (code partagé), 48 tests de bout en bout exécutés par GitHub Actions",
+    ],
+    architecture: ["Pages PHP · public/", "Code partagé · src/", "MySQL"],
+    addons: ["CSRF · CSP", "Tests de bout en bout", "GitHub Actions"],
+    tech: "PHP, MySQL, JavaScript, HTML, CSS, GitHub Actions",
+    githubLink: "https://github.com/amarwade/Daral-Bi-vente-de-betails",
+    media: [
+      {
+        src: "/projects/daral-bi/accueil.webp",
+        alt: "Page d'accueil de Daral bi : recherche par espèce et région, compteurs de bêtes en vente, d'éleveurs et de régions, catégories moutons, chèvres et bovins",
+        caption: "Accueil et recherche",
+      },
+      {
+        src: "/projects/daral-bi/annonces.webp",
+        alt: "Liste des annonces avec filtres par espèce, race, région et prix, et cartes affichant le prix de chaque bête",
+        caption: "Annonces filtrables",
+      },
+      {
+        src: "/projects/daral-bi/espace-vendeur.webp",
+        alt: "Espace vendeur : chiffres clés, onglet des commandes reçues avec l'acheteur, l'adresse de livraison, le mode de paiement et le changement d'état",
+        caption: "Espace vendeur : commandes reçues",
+      },
+      {
+        src: "/projects/daral-bi/administration.webp",
+        alt: "Administration : statistiques des annonces, des commandes et des utilisateurs",
+        caption: "Administration et statistiques",
+      },
+    ],
   },
   {
     id: 3,
