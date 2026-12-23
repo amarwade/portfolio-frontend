@@ -31,7 +31,7 @@ test("renders portfolio sections", async () => {
   expect(screen.getByRole("heading", { name: /Certifications/i })).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: /Expériences/i })).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: /Compétences techniques/i })).toBeInTheDocument();
-  expect(screen.getByRole("heading", { name: /Projets/i })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: /^Projets$/i })).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: /Contacts/i })).toBeInTheDocument();
   expect(screen.getByText("Français")).toBeInTheDocument();
   expect(screen.getByText("Anglais")).toBeInTheDocument();
@@ -95,24 +95,26 @@ test("validates and submits the contact form", async () => {
   expect(await screen.findByText(/Message envoyé avec succès/i)).toBeInTheDocument();
 });
 
-test("loads projects and filters by technology", async () => {
-  getProjects.mockResolvedValue({
-    data: [
-      { id: "proj-1", title: "Projet Java", description: "API Spring Boot", tech: "Java, Spring Boot" },
-      { id: "proj-2", title: "Projet React", description: "Frontend React", tech: "React, JavaScript" },
-    ],
-  });
+test("shows featured case studies first, then the other projects", async () => {
+  getProjects.mockRejectedValue(new Error("API unavailable"));
 
   render(<ProjectsSection />);
+  await waitFor(() => expect(getProjects).toHaveBeenCalledTimes(1));
 
-  expect(await screen.findByText(/Projet Java/i)).toBeInTheDocument();
+  const featured = fallbackProjects.filter((project) => project.featured);
+  const others = fallbackProjects.filter((project) => !project.featured);
 
-  await userEvent.click(screen.getByRole("button", { name: /React/i }));
+  expect(
+    screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)
+  ).toEqual([...featured.map(({ title }) => title), "Autres projets"]);
+  expect(
+    screen.getAllByRole("heading", { level: 4 }).map((heading) => heading.textContent)
+  ).toEqual(others.map(({ title }) => title));
 
-  await waitFor(() => {
-    expect(screen.getByText(/Projet React/i)).toBeInTheDocument();
-  });
-  expect(screen.queryByText(/Projet Java/i)).not.toBeInTheDocument();
+  expect(screen.getByText(featured[0].highlights[0])).toBeInTheDocument();
+  expect(
+    screen.getByRole("link", { name: `Voir le code source de ${featured[0].title} sur GitHub` })
+  ).toHaveAttribute("href", featured[0].githubLink);
 });
 
 test("keeps the local projects when the API is unavailable", async () => {
@@ -122,23 +124,31 @@ test("keeps the local projects when the API is unavailable", async () => {
   await waitFor(() => expect(getProjects).toHaveBeenCalledTimes(1));
 
   fallbackProjects.forEach(({ title }) => {
-    expect(screen.getByRole("heading", { level: 3, name: title })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: title })).toBeInTheDocument();
   });
 });
 
-test("replaces local projects with API projects, most relevant first", async () => {
+test("uses the API to list projects, with local content for known ones", async () => {
   getProjects.mockResolvedValue({
     data: [
-      { id: 99, title: "Nouveau projet", description: "", tech: "Java" },
-      { id: 3, title: "Dépenses", description: "", tech: "Java" },
-      { id: 2, title: "Blog", description: "", tech: "Java" },
+      { id: 99, title: "Nouveau projet", description: "Décrit par l'API", tech: "Java" },
+      { id: 3, title: "Dépenses (API)", description: "", tech: "Java" },
+      { id: 2, title: "Blog (API)", description: "", tech: "Java" },
     ],
   });
 
   render(<ProjectsSection />);
   await screen.findByText("Nouveau projet");
 
+  const blog = fallbackProjects.find(({ id }) => id === 2);
+  const expenses = fallbackProjects.find(({ id }) => id === 3);
+
   expect(
     screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)
-  ).toEqual(["Blog", "Dépenses", "Nouveau projet"]);
+  ).toEqual([blog.title, "Autres projets"]);
+  expect(
+    screen.getAllByRole("heading", { level: 4 }).map((heading) => heading.textContent)
+  ).toEqual([expenses.title, "Nouveau projet"]);
+  expect(screen.getByText("Décrit par l'API")).toBeInTheDocument();
+  expect(screen.queryByText("Portfolio full stack")).not.toBeInTheDocument();
 });

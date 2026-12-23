@@ -1,57 +1,144 @@
-import { IconLaptop } from './Icons';
+import { splitTech } from "../data/projectsData";
 
-function ProjectCard({ project, index }) {
-  const technologies = project.tech ? project.tech.split(',').map(t => t.trim()) : [];
+const IconGithub = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+  </svg>
+);
+
+const IconExternal = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M14 3h7v7" />
+    <path d="M10 14 21 3" />
+    <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" />
+  </svg>
+);
+
+function CodeLink({ project, label = "Voir le code" }) {
+  if (!project.githubLink) return null;
 
   return (
-    <article
-      className="project-card enhanced"
-      style={{ animationDelay: `${index * 0.1}s` }}
+    <a
+      className="project-link"
+      href={project.githubLink}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Voir le code source de ${project.title} sur GitHub`}
     >
-      <div className="project-card__header">
-        <div className="project-card__icon">
-          <IconLaptop size={24} />
-        </div>
-        <span className="project-number">
-          Projet {String(index + 1).padStart(2, '0')}
-        </span>
+      <IconGithub />
+      <span>{label}</span>
+    </a>
+  );
+}
+
+// Projet mis en avant : contexte, problème, réalisations, architecture et liens.
+function ProjectCard({ project, index }) {
+  const technologies = splitTech(project.tech);
+  const highlights = project.highlights || [];
+  const architecture = project.architecture || [];
+  const addons = project.addons || [];
+
+  return (
+    <article className="case-study">
+      <div className="case-study__main">
+        <p className="case-study__meta">
+          <span className="case-study__index">{String(index + 1).padStart(2, "0")}</span>
+          {project.context ? <span>{project.context}</span> : null}
+        </p>
+        <h3 className="case-study__title">{project.title}</h3>
+        {project.summary ? <p className="case-study__summary">{project.summary}</p> : null}
+
+        {highlights.length > 0 && (
+          <>
+            <p className="case-study__label">Ce que j'ai réalisé</p>
+            <ul className="case-study__highlights">
+              {highlights.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
 
-      <div className="project-card__content">
-        <h3 className="project-card__title">{project.title}</h3>
-        <p className="project-card__description">{project.description}</p>
-        
-        {technologies.length > 0 && (
-          <div className="project-card__tech">
-            <div className="tech-label">Technologies utilisées</div>
-            <div className="tech-list">
-              {technologies.map((tech, i) => (
-                <span key={i} className="tech-chip">
-                  {tech}
-                </span>
+      <div className="case-study__aside">
+        {architecture.length > 0 && (
+          <div>
+            <p className="case-study__label">Architecture</p>
+            <ol className="arch-stack" aria-label="Couches, de l'interface aux données">
+              {architecture.map((layer) => (
+                <li key={layer} className="arch-stack__layer">
+                  {layer}
+                </li>
               ))}
-            </div>
+            </ol>
+            {addons.length > 0 && (
+              <p className="arch-stack__addons">
+                <span aria-hidden="true">+ </span>
+                {addons.join(" · ")}
+              </p>
+            )}
           </div>
         )}
-      </div>
 
-      <div className="project-card__footer">
-        {project.githubLink && (
-          <a
-            className="project-link primary"
-            href={project.githubLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Voir le code source de ${project.title} sur GitHub`}
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-            </svg>
-            <span>Voir le code</span>
-          </a>
+        {technologies.length > 0 && (
+          <div>
+            <p className="case-study__label">Stack</p>
+            <ul className="tech-list">
+              {technologies.map((tech) => (
+                <li key={tech} className="tech-chip">
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
+
+        <div className="case-study__links">
+          <CodeLink project={project} />
+          {project.demoLink && (
+            <a
+              className="project-link"
+              href={project.demoLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Voir ${project.title} en ligne`}
+            >
+              <IconExternal />
+              <span>Voir en ligne</span>
+            </a>
+          )}
+          {project.liveNote && (
+            <span className="case-study__live">
+              <span className="case-study__live-dot" aria-hidden="true" />
+              {project.liveNote}
+            </span>
+          )}
+        </div>
       </div>
     </article>
+  );
+}
+
+// Projet secondaire : une ligne compacte avec le résumé et la stack.
+export function ProjectListItem({ project }) {
+  const technologies = splitTech(project.tech);
+
+  return (
+    <li className="project-row">
+      <div className="project-row__head">
+        <h4 className="project-row__title">{project.title}</h4>
+        {project.context ? <span className="project-row__context">{project.context}</span> : null}
+      </div>
+      {project.summary ? <p className="project-row__summary">{project.summary}</p> : null}
+      <div className="project-row__foot">
+        {technologies.length > 0 ? (
+          <span className="project-row__tech">{technologies.join(" · ")}</span>
+        ) : (
+          <span />
+        )}
+        <CodeLink project={project} label="Code" />
+      </div>
+    </li>
   );
 }
 
