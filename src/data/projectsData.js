@@ -76,22 +76,22 @@ export const fallbackProjects = [
     media: [
       {
         src: "/projects/eduloan/espace-etudiant.webp",
-        alt: "Espace étudiant : catalogue des PC disponibles et emprunt en cours",
-        caption: "Espace étudiant : catalogue et emprunt en cours",
+        alt: "Espace étudiant : suivi de la demande en cours en trois étapes et catalogue des PC disponibles présentés comme des étiquettes d'inventaire",
+        caption: "Espace étudiant : suivi de la demande et PC disponibles",
+      },
+      {
+        src: "/projects/eduloan/admin-statistiques.webp",
+        alt: "Statistiques d'administration : état du parc PC par PC, chiffres clés, demandes par mois et PC les plus demandés",
+        caption: "Administration : statistiques du parc et des demandes",
       },
       {
         src: "/projects/eduloan/admin-demandes.webp",
-        alt: "Interface d'administration : liste des comptes et tableau des demandes de prêt avec les actions accepter, refuser et clôturer",
-        caption: "Administration : comptes et demandes de prêt",
-      },
-      {
-        src: "/projects/eduloan/demande-pret.webp",
-        alt: "Formulaire de demande de prêt avec motif et durée",
-        caption: "Formulaire de demande de prêt",
+        alt: "Tableau des demandes de prêt avec filtre par statut et actions accepter et refuser",
+        caption: "Administration : traitement des demandes de prêt",
       },
       {
         src: "/projects/eduloan/accueil.webp",
-        alt: "Page d'accueil d'EduLoan",
+        alt: "Page d'accueil d'EduLoan avec le parc de PC en temps réel",
         caption: "Page d'accueil",
       },
     ],
