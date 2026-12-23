@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "./App";
 import ContactSection from "./components/ContactSection";
@@ -115,6 +115,35 @@ test("shows featured case studies first, then the other projects", async () => {
   expect(
     screen.getByRole("link", { name: `Voir le code source de ${featured[0].title} sur GitHub` })
   ).toHaveAttribute("href", featured[0].githubLink);
+});
+
+test("shows each featured project's screenshots and opens them in a viewer", async () => {
+  getProjects.mockRejectedValue(new Error("API unavailable"));
+
+  render(<ProjectsSection />);
+  await waitFor(() => expect(getProjects).toHaveBeenCalledTimes(1));
+
+  const blog = fallbackProjects.find(({ id }) => id === 2);
+  const [first, second] = blog.media;
+
+  expect(screen.getByRole("img", { name: first.alt })).toBeInTheDocument();
+
+  const thumbs = screen.getByRole("list", { name: `Autres captures de ${blog.title}` });
+  const secondThumb = within(thumbs).getByRole("button", { name: `Afficher : ${second.caption}` });
+  await userEvent.click(secondThumb);
+
+  expect(secondThumb).toHaveAttribute("aria-pressed", "true");
+  expect(screen.getByRole("img", { name: second.alt })).toBeInTheDocument();
+
+  await userEvent.click(screen.getByRole("button", { name: `Agrandir la capture : ${second.caption}` }));
+  const viewer = screen.getByLabelText(`Captures d'écran : ${blog.title}`);
+  expect(within(viewer).getByText(`2 / ${blog.media.length}`)).toBeInTheDocument();
+
+  await userEvent.click(within(viewer).getByRole("button", { hidden: true, name: "Capture suivante" }));
+  expect(within(viewer).getByText(blog.media[2].caption)).toBeInTheDocument();
+
+  await userEvent.click(within(viewer).getByRole("button", { hidden: true, name: "Fermer la visionneuse" }));
+  expect(screen.queryByLabelText(`Captures d'écran : ${blog.title}`)).not.toBeInTheDocument();
 });
 
 test("keeps the local projects when the API is unavailable", async () => {

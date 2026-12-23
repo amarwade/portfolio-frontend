@@ -1,4 +1,5 @@
 import { splitTech } from "../data/projectsData";
+import ProjectGallery from "./ProjectGallery";
 
 const IconGithub = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -31,16 +32,30 @@ function CodeLink({ project, label = "Voir le code" }) {
   );
 }
 
-// Projet mis en avant : contexte, problème, réalisations, architecture et liens.
+// Projet mis en avant : captures, problème traité, réalisations, architecture et liens.
 function ProjectCard({ project, index }) {
   const technologies = splitTech(project.tech);
   const highlights = project.highlights || [];
   const architecture = project.architecture || [];
   const addons = project.addons || [];
+  const media = project.media || [];
+  const classes = [
+    "case-study",
+    media.length > 0 ? "case-study--media" : "",
+    media.length > 0 && index % 2 === 1 ? "case-study--reverse" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
-    <article className="case-study">
-      <div className="case-study__main">
+    <article className={classes}>
+      {media.length > 0 && (
+        <div className="case-study__media">
+          <ProjectGallery title={project.title} media={media} frame={project.frame} />
+        </div>
+      )}
+
+      <div className="case-study__body">
         <p className="case-study__meta">
           <span className="case-study__index">{String(index + 1).padStart(2, "0")}</span>
           {project.context ? <span>{project.context}</span> : null}
@@ -58,30 +73,28 @@ function ProjectCard({ project, index }) {
             </ul>
           </>
         )}
-      </div>
 
-      <div className="case-study__aside">
         {architecture.length > 0 && (
-          <div>
+          <>
             <p className="case-study__label">Architecture</p>
-            <ol className="arch-stack" aria-label="Couches, de l'interface aux données">
+            <ol className="arch-flow" aria-label="Couches, de l'interface aux données">
               {architecture.map((layer) => (
-                <li key={layer} className="arch-stack__layer">
-                  {layer}
+                <li key={layer} className="arch-flow__step">
+                  <span className="arch-flow__layer">{layer}</span>
                 </li>
               ))}
             </ol>
             {addons.length > 0 && (
-              <p className="arch-stack__addons">
+              <p className="arch-flow__addons">
                 <span aria-hidden="true">+ </span>
                 {addons.join(" · ")}
               </p>
             )}
-          </div>
+          </>
         )}
 
         {technologies.length > 0 && (
-          <div>
+          <>
             <p className="case-study__label">Stack</p>
             <ul className="tech-list">
               {technologies.map((tech) => (
@@ -90,7 +103,7 @@ function ProjectCard({ project, index }) {
                 </li>
               ))}
             </ul>
-          </div>
+          </>
         )}
 
         <div className="case-study__links">

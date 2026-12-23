@@ -12,6 +12,9 @@
 // - addons       : briques transverses (sécurité, CI…) affichées sous le schéma
 // - tech         : technologies, séparées par des virgules (format de l'API)
 // - githubLink / demoLink : liens vers le code et la version en ligne
+// - media        : captures (public/projects/…), la première est affichée en grand ;
+//                  chaque image a une miniature « -thumb.webp » à côté
+// - frame        : cadre des captures, « browser » (par défaut) ou « window »
 export const fallbackProjects = [
   {
     id: 2,
@@ -30,6 +33,28 @@ export const fallbackProjects = [
     addons: ["Keycloak", "OAuth2", "Spring Security"],
     tech: "Java, Spring Boot, Spring Security, Keycloak, OAuth2, Vaadin, MySQL, REST API",
     githubLink: "https://github.com/amarwade/projet-blog-fin-d-etude",
+    media: [
+      {
+        src: "/projects/blog/accueil.webp",
+        alt: "Page d'accueil du blog avec la grille des articles récents, utilisateur connecté",
+        caption: "Accueil, après connexion via Keycloak",
+      },
+      {
+        src: "/projects/blog/article.webp",
+        alt: "Page d'un article avec le formulaire de commentaire et des réponses imbriquées",
+        caption: "Article et commentaires imbriqués",
+      },
+      {
+        src: "/projects/blog/admin-utilisateurs.webp",
+        alt: "Écran d'administration listant les comptes Keycloak avec les actions modifier et supprimer",
+        caption: "Gestion des comptes via l'API d'administration Keycloak",
+      },
+      {
+        src: "/projects/blog/admin-tableau-de-bord.webp",
+        alt: "Tableau de bord administrateur : nombre d'utilisateurs, d'articles, de commentaires et de messages",
+        caption: "Tableau de bord, réservé au rôle ADMIN",
+      },
+    ],
   },
   {
     id: 7,
@@ -48,10 +73,31 @@ export const fallbackProjects = [
     addons: ["bcrypt", "Docker", "GitHub Actions"],
     tech: "Node.js, Express, SQLite, bcrypt, Docker, GitHub Actions, Scrum",
     githubLink: "https://github.com/amarwade/Gestion_emprunt",
+    media: [
+      {
+        src: "/projects/eduloan/espace-etudiant.webp",
+        alt: "Espace étudiant : catalogue des PC disponibles et emprunt en cours",
+        caption: "Espace étudiant : catalogue et emprunt en cours",
+      },
+      {
+        src: "/projects/eduloan/admin-demandes.webp",
+        alt: "Interface d'administration : liste des comptes et tableau des demandes de prêt avec les actions accepter, refuser et clôturer",
+        caption: "Administration : comptes et demandes de prêt",
+      },
+      {
+        src: "/projects/eduloan/demande-pret.webp",
+        alt: "Formulaire de demande de prêt avec motif et durée",
+        caption: "Formulaire de demande de prêt",
+      },
+      {
+        src: "/projects/eduloan/accueil.webp",
+        alt: "Page d'accueil d'EduLoan",
+        caption: "Page d'accueil",
+      },
+    ],
   },
   {
     id: 1,
-    featured: true,
     title: "Portfolio full stack",
     context: "Projet personnel · en production",
     summary:
@@ -68,12 +114,44 @@ export const fallbackProjects = [
   },
   {
     id: 8,
+    featured: true,
     title: "Supervision d'une unité de production",
-    context: "Informatique industrielle",
+    context: "Informatique industrielle · Réseaux industriels",
     summary:
       "Interface de supervision d'une unité de production de jus qui communique en Modbus TCP. J'ai construit la table d'échanges et écrit les algorithmes de supervision.",
-    tech: "Python, pygame, Modbus TCP",
+    highlights: [
+      "Interface opérateur temps réel : phases du procédé, pompes, niveau de cuve et variables Modbus",
+      "Commandes opérateur : démarrage, arrêt d'urgence, reset et réglage des débits",
+      "Détection de sept alarmes, dont une alarme temporelle, avec mode dégradé et reconnexion automatique",
+      "Historique horodaté exporté en CSV et couches testées séparément (Modbus, état, alarmes, historique)",
+    ],
+    architecture: ["Interface opérateur · Pygame", "État · alarmes · historique", "Client Modbus TCP", "Automate simulé"],
+    addons: ["Tests unitaires", "Export CSV"],
+    tech: "Python, pygame, Modbus TCP, pyModbusTCP",
     githubLink: "https://github.com/amarwade/supervision-d-une-unite-de-production",
+    frame: "window",
+    media: [
+      {
+        src: "/projects/supervision/remplissage.webp",
+        alt: "Écran de supervision en phase de remplissage : pompes P1 et P2 actives, cuve à 62 %, variables Modbus et aucune alarme",
+        caption: "Phase de remplissage, cuve à 62 %",
+      },
+      {
+        src: "/projects/supervision/arret-urgence.webp",
+        alt: "Écran de supervision après un arrêt d'urgence : pompes arrêtées et alarme prioritaire affichée",
+        caption: "Arrêt d'urgence et alarme prioritaire",
+      },
+      {
+        src: "/projects/supervision/embouteillage.webp",
+        alt: "Écran de supervision en phase d'embouteillage : pompe de sortie P3 active",
+        caption: "Phase d'embouteillage",
+      },
+      {
+        src: "/projects/supervision/automate.webp",
+        alt: "Vue de l'automate simulé : serveur Modbus TCP, cuve de mélange et table des variables",
+        caption: "Automate simulé côté serveur Modbus",
+      },
+    ],
   },
   {
     id: 4,
@@ -115,7 +193,7 @@ export const fallbackProjects = [
 
 // Ordre d'affichage (identifiants de l'API), du projet le plus représentatif au
 // moins prioritaire. Les projets absents de cette liste sont affichés à la fin.
-const projectOrder = [2, 7, 1, 8, 4, 3, 6, 5];
+const projectOrder = [2, 7, 8, 1, 4, 3, 6, 5];
 
 const rank = ({ id }) => {
   const position = projectOrder.indexOf(id);
