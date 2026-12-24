@@ -34,7 +34,7 @@ test("renders portfolio sections", async () => {
   expect(screen.getByRole("heading", { name: /^Projets$/i })).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: /Contacts/i })).toBeInTheDocument();
   expect(screen.getByText("Français")).toBeInTheDocument();
-  expect(screen.getByText("Anglais")).toBeInTheDocument();
+  expect(screen.getByText("Anglais (TOEIC 735)")).toBeInTheDocument();
   expect(screen.getByText("Wolof")).toBeInTheDocument();
   expect(screen.getByText(/stage d’assistant ingénieur de 8 semaines/i)).toBeInTheDocument();
   expect(screen.getByText(/Juin – juillet 2025/)).toBeInTheDocument();

@@ -20,7 +20,7 @@ export const fallbackProjects = [
     id: 2,
     featured: true,
     title: "Blog communautaire sécurisé",
-    context: "Projet de fin d'études",
+    context: "Projet de fin de DUT (2025)",
     summary:
       "Une plateforme de blog où les membres publient des articles et les commentent, et où les administrateurs gèrent les rôles. L'enjeu : un contrôle d'accès fiable sans réinventer l'authentification.",
     highlights: [

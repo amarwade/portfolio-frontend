@@ -19,7 +19,7 @@ export const profileData = {
   github: "https://github.com/amarwade",
   linkedin: "https://www.linkedin.com/in/amar-wade-dev",
   cvUrl: "cv-amar-wade.pdf",
-  languagesLine: "Français · Anglais · Wolof",
+  languagesLine: "Français · Wolof · Anglais (TOEIC 735)",
   drivingLicense: "Permis B",
 };
 
@@ -27,9 +27,9 @@ export const formationData = [
   {
     id: "eilco-engineering-cycle",
     period: "2025 – 2028",
-    title: "Ingénierie en informatique (2ᵉ année en cours)",
+    title: "Cycle ingénieur en informatique (2ᵉ année en cours)",
     institution: "École d’Ingénieurs du Littoral Côte d’Opale (EILCO), Calais",
-    detail: "En cours",
+    detail: "Diplôme prévu en 2028",
   },
   {
     id: "dut",
@@ -41,7 +41,7 @@ export const formationData = [
   {
     id: "bac",
     period: "2022 – 2023",
-    title: "Baccalauréat en science expérimentale (S2)",
+    title: "Baccalauréat scientifique (S2)",
     institution: "Lycée de Mbacké, Sénégal",
     detail: "Mention Bien",
   },
